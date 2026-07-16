@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; padding: 0; }
+  img { max-width: 100%; }
+</style>
+<title>Fit &amp; Flavour — What it costs to sell online</title>
+
+<style>
+  :root {
+    --ground: #0A0907;
+    --ground-2: #100E0A;
+    --card: #16130C;
+    --gold: #C79A47;
+    --gold-hi: #E8C57E;
+    --cream: #F3EFE6;
+    --muted: #8E8577;
+    --line: rgba(199, 154, 71, 0.24);
+    --line-soft: rgba(199, 154, 71, 0.12);
+    --ok: #7BA86B;
+    --warn: #D08A6A;
+
+    --display: "Avenir Next Condensed", "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --data: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  * { box-sizing: border-box; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px; }
+
+  h1, h2, h3, .display {
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  /* ---- masthead ---- */
+  .mast {
+    border-bottom: 1px solid var(--line-soft);
+    padding: 40px 0 30px;
+    background: radial-gradient(110% 80% at 50% 0%, #17130B, var(--ground) 70%);
+  }
+  .kicker {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+  .mast h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.0; margin-top: 14px; }
+  .mast h1 .gold {
+    background: linear-gradient(180deg, #F6E3B4, var(--gold) 70%, #8A6A2E);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .meta {
+    margin-top: 18px; padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    display: flex; flex-wrap: wrap; gap: 26px;
+    font-size: 12px; color: var(--muted);
+  }
+  .meta b { color: var(--cream); font-weight: 600; display: block; font-size: 13px; }
+
+  /* ---- sections ---- */
+  section { padding: 40px 0; border-bottom: 1px solid var(--line-soft); }
+  section > h2 { font-size: 25px; letter-spacing: 0.07em; }
+  .lede { color: var(--muted); margin-top: 8px; max-width: 62ch; }
+  p { max-width: 68ch; }
+  section h3 { font-size: 16px; letter-spacing: 0.09em; color: var(--gold-hi); margin: 26px 0 8px; }
+  strong { color: #fff; font-weight: 600; }
+  a { color: var(--gold-hi); }
+
+  .num {
+    font-family: var(--data);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- demo callout ---- */
+  .demo {
+    margin-top: 22px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 22px;
+    background: linear-gradient(180deg, rgba(199,154,71,0.10), rgba(199,154,71,0.02));
+    display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+  }
+  .demo-txt { flex: 1; min-width: 240px; }
+  .demo-txt h3 { margin: 0 0 5px; color: var(--cream); font-size: 18px; }
+  .demo-txt p { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .btn {
+    font-family: var(--display); text-transform: uppercase; letter-spacing: 0.09em;
+    font-weight: 700; font-size: 14px;
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+    color: #120E07; border: 0; padding: 13px 20px; border-radius: 6px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn:hover { filter: brightness(1.08); }
+
+  /* ---- route cards ---- */
+  .routes { display: grid; gap: 13px; margin-top: 24px; }
+  @media (min-width: 700px) { .routes { grid-template-columns: repeat(2, 1fr); } }
+  .route {
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: var(--ground-2);
+    padding: 20px 18px;
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative;
+  }
+  .route.pick { border-color: var(--gold); }
+  .flag {
+    position: absolute; top: -1px; right: 14px;
+    background: var(--gold); color: #120E07;
+    font-family: var(--display); font-size: 9.5px; letter-spacing: 0.14em;
+    padding: 3px 9px; border-radius: 0 0 4px 4px;
+  }
+  .route-n { font-family: var(--display); font-size: 19px; letter-spacing: 0.05em; }
+  .route-p {
+    font-family: var(--data); font-size: 27px; color: var(--gold-hi);
+    font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .route-p small { font-size: 12px; color: var(--muted); display: block; margin-top: 5px; letter-spacing: 0; }
+  .route ul { margin: 0; padding-left: 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .route li { margin-bottom: 5px; }
+  .route li b { color: var(--cream); font-weight: 600; }
+  .route-v {
+    margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line-soft);
+    font-size: 12.5px; line-height: 1.45;
+  }
+  .route-v.good { color: var(--ok); }
+  .route-v.mid { color: var(--muted); }
+
+  /* ---- calculator ---- */
+  .calc {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--ground-2);
+    padding: 22px;
+    margin-top: 22px;
+  }
+  .sliders { display: grid; gap: 20px; }
+  @media (min-width: 640px) { .sliders { grid-template-columns: 1fr 1fr; } }
+  .slider label {
+    font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .slider label output {
+    font-family: var(--data); font-size: 16px; color: var(--gold-hi);
+    letter-spacing: 0; font-variant-numeric: tabular-nums;
+  }
+  input[type=range] {
+    width: 100%; margin-top: 9px; accent-color: var(--gold); height: 20px;
+  }
+  .calc-out {
+    margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line-soft);
+  }
+  .rev {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 14px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .rev-k { font-family: var(--display); font-size: 13px; letter-spacing: 0.12em; color: var(--muted); }
+  .rev-v { font-family: var(--data); font-size: 24px; color: var(--cream); font-variant-numeric: tabular-nums; }
+
+  .bars { display: flex; flex-direction: column; gap: 12px; }
+  .bar-row { display: grid; grid-template-columns: 118px 1fr 76px; gap: 12px; align-items: center; }
+  @media (max-width: 560px) { .bar-row { grid-template-columns: 92px 1fr 68px; gap: 8px; } }
+  .bar-n { font-size: 12.5px; color: var(--cream); line-height: 1.25; }
+  .bar-n small { display: block; color: var(--muted); font-size: 10.5px; }
+  .bar-track { background: #080705; border-radius: 3px; height: 22px; overflow: hidden; border: 1px solid var(--line-soft); }
+  .bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, #6E5527, var(--gold));
+    transition: width 0.25s ease;
+  }
+  .bar-fill.win { background: linear-gradient(90deg, #3F6B32, var(--ok)); }
+  .bar-v {
+    font-family: var(--data); font-size: 14px; text-align: right;
+    color: var(--cream); font-variant-numeric: tabular-nums;
+  }
+  .calc-note { color: var(--muted); font-size: 12px; margin-top: 16px; line-height: 1.5; }
+  .calc-note b { color: var(--gold-hi); font-weight: 600; }
+
+  /* ---- tables ---- */
+  .tbl-wrap { overflow-x: auto; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 480px; }
+  th {
+    text-align: left; font-family: var(--display); font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+    padding: 0 12px 9px 0; border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  td:last-child, th:last-child { padding-right: 0; }
+  tr:last-child td { border-bottom: 0; }
+  .cash { font-family: var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tfoot td { border-top: 1px solid var(--line); border-bottom: 0; font-weight: 600; padding-top: 12px; }
+
+  .pill {
+    display: inline-block; font-family: var(--display);
+    font-size: 9.5px; letter-spacing: 0.1em; padding: 2px 7px;
+    border-radius: 3px; white-space: nowrap;
+  }
+  .pill.must { background: rgba(208,138,106,0.16); color: var(--warn); border: 1px solid rgba(208,138,106,0.35); }
+  .pill.should { background: rgba(142,133,119,0.12); color: var(--muted); border: 1px solid var(--line-soft); }
+  .pill.na { background: rgba(123,168,107,0.12); color: var(--ok); border: 1px solid rgba(123,168,107,0.3); }
+
+  /* ---- notes ---- */
+  .note {
+    border-left: 2px solid var(--gold);
+    padding: 3px 0 3px 16px;
+    margin: 22px 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .note b { color: var(--gold-hi); font-weight: 600; }
+  .note.warn { border-color: var(--warn); }
+  .note.warn b { color: var(--warn); }
+
+  /* ---- steps ---- */
+  .plan { display: flex; flex-direction: column; gap: 0; margin-top: 22px; }
+  .pstep {
+    display: grid; grid-template-columns: 34px 1fr; gap: 16px;
+    padding-bottom: 22px; position: relative;
+  }
+  .pstep:not(:last-child)::before {
+    content: ""; position: absolute; left: 16px; top: 32px; bottom: 0;
+    width: 1px; background: var(--line-soft);
+  }
+  .pnum {
+    width: 33px; height: 33px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--card);
+    display: grid; place-items: center;
+    font-family: var(--data); font-size: 12px; color: var(--gold-hi);
+    z-index: 1;
+  }
+  .pbody h3 { margin: 5px 0 4px; color: var(--cream); font-size: 15px; }
+  .pbody p { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .pcost {
+    font-family: var(--data); font-size: 12px; color: var(--gold);
+    margin-top: 5px; display: inline-block;
+  }
+
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: 12px; }
+  footer .tag { font-family: var(--display); color: var(--gold); letter-spacing: 0.2em; }
+  .src { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.65; }
+  .src a { color: var(--muted); }
+</style>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="kicker">Fit &amp; Flavour with Fran</div>
+    <h1>What it would cost<br>to <span class="gold">sell this online</span></h1>
+    <div class="meta">
+      <div><b>Prepared for</b>Fran</div>
+      <div><b>By</b>Lou, next door</div>
+      <div><b>Date</b>16 July 2026</div>
+      <div><b>Prices checked</b>16 July 2026, live</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <h2>Start here</h2>
+    <p class="lede">Your menus already do the hard part. The only thing missing is somewhere for people to press "order" at 9pm on a Wednesday without having to message you.</p>
+    <p>I've built you a working demo so you can see it rather than imagine it. Everything below is what it would actually cost to turn that into a real shop — every figure checked against the supplier's own pricing page on the date above, with anything I couldn't confirm flagged rather than guessed.</p>
+
+    <div class="demo">
+      <div class="demo-txt">
+        <h3>See the demo first</h3>
+        <p>All three menus, your real macros, a working basket and a full order run-through. Nothing is charged and no order reaches you — it's a mock-up.</p>
+      </div>
+      <a class="btn" href="./" target="_blank" rel="noopener">Open the demo</a>
+    </div>
+
+    <div class="note">
+      <b>The one thing to look at.</b> Add nine meals to the Budget basket. Most people would reach for a 5-pack, a 3-pack and a single — <span class="num">£54.50</span>. The page spots that three 3-packs comes to <span class="num">£54.00</span>, charges that instead, and tells the customer they've saved <span class="num">£4.50</span> against nine singles. Your bundle deals are the best thing about your pricing — but right now a customer has to work them out in their head, and even then they'd get that one slightly wrong. A website gets it right every time, in their favour.
+    </div>
+  </section>
+
+  <section>
+    <h2>The four routes</h2>
+    <p class="lede">There's no clever hidden option. It comes down to how much fixed cost you want to carry before you know whether this sells — and whether you've got someone to ring when it breaks.</p>
+
+    <div class="routes">
+      <div class="route">
+        <div class="flag" style="background:var(--gold-dim); color:var(--cream);">Cheapest</div>
+        <div class="route-n">Stripe Payment Links</div>
+        <div class="route-p">£0<small>a month, best card rate</small></div>
+        <ul>
+          <li><b>1.5% + 20p</b> — the best rate, for free</li>
+          <li>No monthly cost, no website needed</li>
+          <li><b>No shop</b> — one link per pack, no menu or basket</li>
+          <li>You send the link; they pay</li>
+        </ul>
+        <div class="route-v good">Cheapest way to take a card payment full stop. It just isn't a shop.</div>
+      </div>
+
+      <div class="route">
+        <div class="flag" style="background:var(--gold-dim); color:var(--cream);">Free shop</div>
+        <div class="route-n">SumUp Store</div>
+        <div class="route-p">£0<small>a month, forever</small></div>
+        <ul>
+          <li><b>2.5%</b> per transaction, no fixed fee</li>
+          <li>No monthly cost, no contract</li>
+          <li>Free online store — a real menu and basket</li>
+          <li>Looks like a SumUp shop, not fully like your brand</li>
+        </ul>
+        <div class="route-v mid">The free shop is the draw, not the rate — you pay about 1% more per order for it.</div>
+      </div>
+
+      <div class="route pick">
+        <div class="flag">Start here</div>
+        <div class="route-n">WordPress + Stripe</div>
+        <div class="route-p">£4<small>a month, Personal plan paid annually</small></div>
+        <ul>
+          <li><b>1.5% + 20p</b> — the best card rate here</li>
+          <li>WooCommerce plugin is free</li>
+          <li>Free domain for the first year</li>
+          <li><b>US$25 off</b> via my referral link (see below)</li>
+          <li>A real shop, and it's <b>yours</b> — nobody else's branding</li>
+        </ul>
+        <div class="route-v good">Best rate and a proper shop, for about £1.80 a month more than the free option — and it's what I run, so I can actually help.</div>
+      </div>
+
+      <div class="route">
+        <div class="route-n">Squarespace Core</div>
+        <div class="route-p">£17<small>a month, paid annually (£24 monthly)</small></div>
+        <ul>
+          <li><b>2% + 25p</b> card rate</li>
+          <li>0% store transaction fee</li>
+          <li>Free custom domain on annual</li>
+          <li>Prettiest result for the least fiddling</li>
+        </ul>
+        <div class="route-v mid">The <em>Basic</em> tier is £12 but adds a 2% store fee on top — Core is the real entry point for selling.</div>
+      </div>
+
+      <div class="route">
+        <div class="route-n">Shopify Basic</div>
+        <div class="route-p">£19<small>a month, paid annually (£25 monthly)</small></div>
+        <ul>
+          <li><b>2% + 25p</b> with Shopify Payments</li>
+          <li>Extra <b>2%</b> if you use another processor</li>
+          <li>Best order-management and local delivery tools</li>
+          <li>£1/month for the first 3 months</li>
+        </ul>
+        <div class="route-v mid">Overkill on day one. The right home once you're past roughly 20 orders a week.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Don't pay for a processor twice.</b> Stripe on its own is the cheapest card rate going at <span class="num">1.5% + 20p</span>, but Shopify charges an extra 2% penalty for not using theirs, which wipes the saving out. On Shopify, use Shopify Payments. Stripe's rate is only really yours to keep on WordPress or a custom build.
+    </div>
+  </section>
+
+  <section>
+    <h2>The route I'd actually put you on</h2>
+    <p class="lede">Not because it's the cheapest on paper — because it's the one where you've got a neighbour who already knows where all the buttons are.</p>
+
+    <p>I run <strong>elevateandthrive.uk</strong> on WordPress with Stripe taking the payments, and it sells my training programmes. Same machinery you'd need: a catalogue, a checkout, a card processor, an order landing in your inbox. Nothing about meals makes it different.</p>
+
+    <h3>Why it wins on money</h3>
+    <p>Stripe charges <span class="num">1.5% + 20p</span>. Shopify and Squarespace both charge <span class="num">2% + 25p</span>. On a £30 pack that's <span class="num">65p</span> versus <span class="num">85p</span> — trivial once, about <strong>£10 a month</strong> at fifty orders, and it only widens as you grow. WordPress is also the only route on this page where the platform doesn't take a slice of the sale on top of the card fee.</p>
+
+    <div class="note">
+      <b>What you're actually deciding is whether £4 buys you a shop.</b> Stripe's rate is free — Payment Links gives you <span class="num">1.5% + 20p</span> with no monthly fee at all, so it's always £4 a month cheaper than the WordPress route. What it doesn't give you is a menu, a basket or bundle pricing; you'd be sending a customer one link per pack. The £4 buys the shop, not the rate.
+      <br><br>
+      Against <em>SumUp</em> it's a closer call, because SumUp gives you a free shop but charges about 1% more per order. At a £35 average order, paying £4 for WordPress overtakes SumUp at roughly <b>six orders a week</b>. At a £50 average it overtakes at about three. And if your average order ever dropped below £20, SumUp would win outright — but a 5-meal Budget pack is £30, so that's not your business.
+    </div>
+
+    <h3>The bit that surprised me</h3>
+    <p>Plugins used to be locked to WordPress.com's Business plan at £25/month, which made this route hard to justify for someone just starting. That's changed. Their own support page now reads: <em>"Installing plugins is available on all WordPress.com paid plans: Personal, Premium, Business, and Commerce plans."</em> Personal is <strong>£4/month billed annually</strong>, and it includes a free domain for the first year — which means WooCommerce plus Stripe on a £4/month plan is, on paper, the cheapest proper shop on this page.</p>
+
+    <div class="note warn">
+      <b>Don't bank on the £4 without testing it.</b> WordPress.com's marketing still points you at the Commerce plan at £45/month for selling, while their support docs say plugins run on Personal. Both are their own words, on the same day, and they don't sit comfortably together. It's an hour on a trial to find out which is true — and my site is on the bigger plan, so I can't tell you from experience that Personal copes with WooCommerce. If it doesn't, the fallback is Business at £25/month, which still beats Shopify on fees.
+    </div>
+
+    <h3>The honest downside</h3>
+    <p>It's the most fiddly of the four. SumUp is an afternoon. Squarespace is a weekend. WordPress and WooCommerce is a weekend with someone who's done it before swearing gently in your kitchen. That someone is next door and owes you for the lasagne, so I'd say that's a solved problem.</p>
+  </section>
+
+  <section>
+    <h2>What it costs at your volumes</h2>
+    <p class="lede">Drag these to your own numbers. A 5-meal Budget pack is £30 and a 5-meal Premium pack is £50, so your average order is realistically somewhere in the £30–£55 range — not the £10 people assume.</p>
+
+    <div class="calc">
+      <div class="sliders">
+        <div class="slider">
+          <label for="ordersR">Orders a week <output id="ordersV">12</output></label>
+          <input type="range" id="ordersR" min="2" max="60" step="1" value="12">
+        </div>
+        <div class="slider">
+          <label for="avgR">Average order <output id="avgV">£35</output></label>
+          <input type="range" id="avgR" min="7" max="90" step="1" value="35">
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <div class="rev">
+          <span class="rev-k">Sales a month</span>
+          <span class="rev-v" id="revV">£1,516</span>
+        </div>
+        <div class="bars" id="bars"></div>
+        <p class="calc-note" id="calcNote"></p>
+      </div>
+    </div>
+
+    <p style="margin-top:22px;">Monthly figures assume 4.33 weeks. They cover the platform and the card fees only — not ingredients, packaging, fuel or your time, which are the numbers that actually decide whether this is worth doing.</p>
+  </section>
+
+  <section>
+    <h2>The bill to get a shop online</h2>
+    <p class="lede">Genuinely small. Whatever else this business costs you, it isn't the website.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>What it's for</th><th style="text-align:right">Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>.co.uk domain</strong></td>
+            <td>fitandflavourwithfran.co.uk — renews at the same price, no first-year trick. Free for year one if you go the WordPress route.</td>
+            <td class="cash" style="text-align:right">£7 / yr</td>
+          </tr>
+          <tr>
+            <td><strong>The shop itself</strong></td>
+            <td>Free on SumUp, or £4/mo on WordPress if the Personal plan holds up</td>
+            <td class="cash" style="text-align:right">£0 – £4 / mo</td>
+          </tr>
+          <tr>
+            <td><strong>Stripe account</strong></td>
+            <td>No setup fee, no monthly fee. They only earn when you sell</td>
+            <td class="cash" style="text-align:right">Free</td>
+          </tr>
+          <tr>
+            <td><strong>Business email</strong></td>
+            <td>Optional. Google Workspace, or just use the domain's forwarding</td>
+            <td class="cash" style="text-align:right">£5.90 / mo</td>
+          </tr>
+          <tr>
+            <td><strong>Photography</strong></td>
+            <td>You've already done this, and it's better than most restaurants manage</td>
+            <td class="cash" style="text-align:right">£0</td>
+          </tr>
+          <tr>
+            <td><strong>The build</strong></td>
+            <td>A weekend, and a neighbour who owes you for the lasagne</td>
+            <td class="cash" style="text-align:right">£0</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">To have a real shop taking real money</td>
+            <td class="cash" style="text-align:right; color:var(--gold-hi)">£7</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p style="margin-top:18px;">That is the honest number. A domain and a free store, and you're taking card payments. Everything else on this page is an upgrade, not an entry fee.</p>
+  </section>
+
+  <section>
+    <h2>The fiddly bit nobody warns you about</h2>
+    <p>Your pricing is "any five meals for £30". That's brilliant for customers and genuinely awkward for off-the-shelf shop software, which mostly wants to sell one thing at one price.</p>
+    <p>The way round it is to stop thinking of the meals as the products. <strong>The pack is the product.</strong> You list a "5-Meal Budget Pack — £30" and it asks the customer to pick their five from a dropdown. That works on every platform on this page, needs no plugins, and it's how most meal-prep businesses actually do it.</p>
+    <p>My demo does it the harder way — every meal is its own product and the software works out the best pack price behind the scenes. It's nicer. It's also the bit that would need a custom build rather than a £17-a-month template, so it's a "later" thing, not a "first" thing.</p>
+  </section>
+
+  <section>
+    <h2>If it were me, in this order</h2>
+    <div class="plan">
+      <div class="pstep">
+        <div class="pnum">1</div>
+        <div class="pbody">
+          <h3>WordPress Personal, and take the free domain</h3>
+          <p>The plan includes your domain free for the first year, so this one step gets you both. Take the annual price — £4 a month against £9 if you pay monthly, so it's less than half. It has to be the annual plan to qualify for the credit below anyway.</p>
+          <p style="margin-top:8px;"><a href="https://wordpress.com/refer-a-friend/2rLjw9M9TpVl7QeeEJ9J8/">Sign up through my referral link</a> and you get <b style="color:var(--gold-hi)">US$25 credit</b> off your first purchase, which on a ~£48 year is a serious dent. Straight up: it's a referral link, so I get a $25 credit too. Costs you nothing, and it's cheaper than going direct — but you should know it's there rather than find out later.</p>
+          <span class="pcost">£4/mo annual · minus US$25 · domain included</span>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">2</div>
+        <div class="pbody">
+          <h3>Connect Stripe</h3>
+          <p>Free to open, no monthly fee, and they only earn when you do. This is the bit that gets you the 1.5% rate instead of 2.5%. No referral link on this one — Stripe doesn't do them, so there's nothing in it for me either way. I'm recommending them because they're the cheapest.</p>
+          <span class="pcost">Free · 1.5% + 20p</span>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">3</div>
+        <div class="pbody">
+          <h3>Put three packs up, not fifteen meals</h3>
+          <p>Budget Pack, Premium Pack, Vegan Pack — each one asks the customer to pick their meals from a dropdown. Your photos go straight in. This is the shortcut that avoids a fortnight of fighting the software.</p>
+          <span class="pcost">A weekend, with help</span>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">4</div>
+        <div class="pbody">
+          <h3>Open the doors and see</h3>
+          <p>Everything above runs at about a fiver a month. If it works, the shop grows with you and the fees only get better as you sell more. If it doesn't, you've spent roughly the price of five Premium meals finding out.</p>
+          <span class="pcost">~£4/mo to find out</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>If even £4 a month feels like a commitment.</b> Open a free SumUp store instead — a real menu and basket for nothing, at 2.5% a transaction. At five orders a week it costs about £16 a month against WordPress's £18. That £1.80 is the whole difference, and what it buys you is your own domain, your own branding, the better rate as you grow, and me knowing how to fix it. But the free option is genuinely there, and it's a perfectly good way to start if you'd rather not commit to anything at all.
+    </div>
+  </section>
+
+  <section>
+    <h2>What I couldn't confirm</h2>
+    <p class="lede">Every figure above is quoted from the supplier's own pricing page. These are the gaps — I've left them blank rather than fill them with something plausible.</p>
+    <ul style="color:var(--muted); font-size:14px; padding-left:18px; line-height:1.7; max-width:66ch;">
+      <li><strong>Whether WordPress.com's £4 Personal plan really runs a shop</strong> — their support docs say plugins install on it; their sales pages push you to the £45 Commerce plan. Both read on the same day. An hour on a trial settles it, and it's the single biggest number on this page.</li>
+      <li><strong>Whether SumUp's free store does a delivery date picker</strong> — I couldn't verify this, and for a Sunday-delivery business it matters. Worth ten minutes on a trial account before committing.</li>
+      <li><strong>VAT on the card fees</strong> — none of Stripe, SumUp or PayPal state it plainly on their pricing pages. Assume the rates shown may be before VAT.</li>
+    </ul>
+
+    <div class="note">
+      <b>And the obvious one.</b> This pack is about the website and what it costs — that's the bit I know, because it's what I run for my own business. Registering as a food business, hygiene, allergens, insurance and tax are a separate conversation and not mine to advise you on. West Lindsey District Council is the place to start on all of it, and I'd start there before you start on any of this.
+    </div>
+  </section>
+
+  <footer>
+    <div class="tag">Eat well. Feel good. Live well.</div>
+    <div class="src">
+      Sources, all read 16/07/2026 —
+      <a href="https://wordpress.com/pricing/">WordPress.com pricing</a> ·
+      <a href="https://wordpress.com/support/plugins/">WordPress.com plugin support docs</a> ·
+      <a href="https://wordpress.com/support/refer-a-friend-youll-both-earn-credits/">WordPress.com refer-a-friend terms</a> ·
+      <a href="https://www.shopify.com/uk/pricing">Shopify UK pricing</a> ·
+      <a href="https://www.squarespace.com/pricing">Squarespace pricing</a> ·
+      <a href="https://www.sumup.com/en-gb/online-store/">SumUp online store</a> ·
+      <a href="https://stripe.com/gb/pricing">Stripe UK pricing</a> ·
+      <a href="https://www.paypal.com/uk/webapps/mpp/merchant-fees">PayPal UK merchant fees</a> ·
+      <a href="https://workspace.google.com/intl/en_uk/pricing.html">Google Workspace UK</a>
+      <br><br>
+      Prices move. Anything here is worth a fresh look if you're reading this more than a month after the date at the top.
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var WEEKS = 4.33;
+
+  // Rates below are the verified figures read 16/07/2026 — see the sources list.
+  var ROUTES = [
+    { key: "links",  name: "Stripe Links", sub: "no shop",           fixed: 0,  pct: 0.015, per: 0.20 },
+    { key: "wpP",    name: "WordPress",    sub: "Personal + Stripe", fixed: 4,  pct: 0.015, per: 0.20 },
+    { key: "sumup",  name: "SumUp Store",  sub: "free shop",         fixed: 0,  pct: 0.025, per: 0 },
+    { key: "wpB",    name: "WordPress",    sub: "Business + Stripe", fixed: 25, pct: 0.015, per: 0.20 },
+    { key: "sqsp",   name: "Squarespace",  sub: "Core, annual",      fixed: 17, pct: 0.02,  per: 0.25 },
+    { key: "shop",   name: "Shopify",      sub: "Basic, annual",     fixed: 19, pct: 0.02,  per: 0.25 },
+    { key: "paypal", name: "Free shop",    sub: "but via PayPal",    fixed: 0,  pct: 0.029, per: 0.30 }
+  ];
+
+  var $ = function (s) { return document.querySelector(s); };
+  var gbp = function (n) {
+    return "£" + n.toLocaleString("en-GB", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  };
+  var gbp2 = function (n) { return "£" + n.toFixed(2); };
+
+  function render() {
+    var perWeek = +$("#ordersR").value;
+    var avg = +$("#avgR").value;
+    var orders = perWeek * WEEKS;
+    var revenue = orders * avg;
+
+    $("#ordersV").textContent = perWeek;
+    $("#avgV").textContent = "£" + avg;
+    $("#revV").textContent = gbp(revenue);
+
+    var costs = ROUTES.map(function (r) {
+      return { r: r, total: r.fixed + revenue * r.pct + orders * r.per };
+    });
+
+    var cheapest = costs.reduce(function (a, b) { return b.total < a.total ? b : a; });
+    var max = costs.reduce(function (a, b) { return Math.max(a, b.total); }, 0);
+
+    $("#bars").innerHTML = costs.map(function (c) {
+      var pctOfSales = revenue > 0 ? (c.total / revenue) * 100 : 0;
+      return '<div class="bar-row">' +
+        '<div class="bar-n">' + c.r.name + '<small>' + c.r.sub + '</small></div>' +
+        '<div class="bar-track"><div class="bar-fill ' + (c === cheapest ? "win" : "") +
+          '" style="width:' + (max > 0 ? (c.total / max) * 100 : 0) + '%"></div></div>' +
+        '<div class="bar-v">' + gbp2(c.total) + '<br><span style="font-size:10px;color:var(--muted)">' +
+          pctOfSales.toFixed(1) + '%</span></div>' +
+      '</div>';
+    }).join("");
+
+    var saving = costs.reduce(function (a, b) { return Math.max(a, b.total); }, 0) - cheapest.total;
+    $("#calcNote").innerHTML =
+      "At " + perWeek + " orders a week averaging £" + avg + ", the cheapest route is <b>" +
+      cheapest.r.name + "</b> at <b>" + gbp2(cheapest.total) + " a month</b> — " +
+      (cheapest.total / revenue * 100).toFixed(1) + "% of your sales. " +
+      "The worst option on this list costs " + gbp2(saving) + " a month more for the same orders. " +
+      "PayPal is shown because it's the default people reach for, and at this size it's the expensive one.";
+  }
+
+  $("#ordersR").addEventListener("input", render);
+  $("#avgR").addEventListener("input", render);
+  render();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3B5A">
+<meta name="description" content="Field companion for UK medical sales representatives — pre-call briefs, call logging, compliance and territory admin. Works offline.">
+<title>MedSales Intelligence Hub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MedSales Hub">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="icon-btn" id="backBtn" hidden aria-label="Back">‹</button>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong id="screenTitle">Today</strong>
+        <small id="screenSub"></small>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <span class="net-pill" id="netPill" title="Connection status">•</span>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="#/today"      data-tab="today"><span class="ti" aria-hidden="true">◉</span>Today</a>
+  <a href="#/accounts"   data-tab="accounts"><span class="ti" aria-hidden="true">▤</span>Accounts</a>
+  <a href="#/log"        data-tab="log" class="tab-primary"><span class="ti" aria-hidden="true">＋</span>Log call</a>
+  <a href="#/compliance" data-tab="compliance"><span class="ti" aria-hidden="true">⚖</span>Compliance</a>
+  <a href="#/more"       data-tab="more"><span class="ti" aria-hidden="true">≡</span>More</a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

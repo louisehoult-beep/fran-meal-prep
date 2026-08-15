@@ -1,69 +1,126 @@
 # MedSales Intelligence Hub — app
 
-Working chassis for the MedSales Intelligence Hub mobile app: an offline-first
-progressive web app, built to be wrapped with Capacitor and submitted to the App
-Store and Play Store from the same codebase.
+Market intelligence for UK medical sales reps. An offline-first progressive web
+app, built to be wrapped with Capacitor and submitted to the App Store and Play
+Store from one codebase.
 
-**Status: chassis, mid-pivot.** The first pass built the rep's field-admin
-workflow (call logging, follow-ups, compliance). The direction has since changed
-— reps already have a CRM, so the product is the *intelligence*, not another
-place to type up calls. What survives that pivot is everything below the
-features: the offline shell, the storage layer, the router, the design system and
-the sector split. The intelligence screens get built on top of this.
+**It is deliberately not a CRM.** Reps already have one, mandated by their
+employer, and they will not type their calls up twice. A CRM records what the rep
+did. This records what the market did — which is the part nobody hands them.
+
+Every screen serves one of three questions:
+
+| Screen | Question |
+| --- | --- |
+| **Targets** | Where is the headroom? |
+| **Movers** | What changed, and which way? |
+| **Organisation** | What do I actually say when I get in the room? |
+| **Radar** | What just landed that moves my market? |
+
+## Two areas, two different data problems
+
+**Cardiology (pharma).** Dispensed volumes are published monthly per
+organisation, so share, trend and headroom are directly measurable. Ships with
+four real BNF classes — oral anticoagulants, lipid-regulating drugs,
+renin-angiotensin drugs, beta blockers.
+
+**Moving & handling (devices).** No prescribing equivalent exists. Opportunity is
+inferred instead from installed base, fleet age and — the field that matters most
+— when the incumbent's contract ends. A trust six to twelve months from contract
+end scores highest, because that is when a specification can still be shaped.
+After that you are bidding on someone else's wording.
+
+Both reduce to the same ranked list, which is the point.
 
 ## Running it
 
-No build step, no dependencies. Serve the folder over HTTP:
+No build step, no dependencies:
 
 ```
 cd app && python3 -m http.server 8080
 ```
 
-Then open <http://localhost:8080>. Opening `index.html` from the filesystem
-directly will not work — service workers require an HTTP origin.
+Open <http://localhost:8080>. Opening `index.html` from the filesystem will not
+work — service workers and `fetch` need an HTTP origin.
 
-On first run, tap **Load sample territory** for a populated Yorkshire patch to
-click around.
+## The sample data problem
 
-## What is here
+**This build ships invented data.** Every screen carries a banner saying so, and
+that banner is not dismissible.
+
+This matters more than it usually would. A rep who quotes an invented percentile
+to a consultant and gets challenged has damaged a relationship that took a year to
+build. The structure of the sample data mirrors the real feeds exactly — same
+shape, same fields, same rounding — so swapping to live data is a change to
+`Intel.loadArea()` and nothing else. But until that swap happens, nothing here is
+a real NHS figure.
+
+Regenerate the sample data with the script under the session scratchpad; it is
+seeded, so the numbers are identical every run.
+
+## What the real version reads
+
+All England-only, all free, all Open Government Licence — attribution required,
+and each source's terms should be checked before commercial use.
+
+| Source | What it gives |
+| --- | --- |
+| English Prescribing Dataset (via OpenPrescribing) | Monthly dispensed prescribing per GP practice, PCN and ICB |
+| Secondary Care Medicines Data | Monthly medicines issued per NHS trust, from pharmacy stock control |
+| NHS ODS | Every NHS organisation, code, address and parent |
+| Find a Tender / Contracts Finder | Award notices, values, and contract end dates |
+| NICE / MHRA | Guidance, technology appraisals, safety updates, field safety notices |
+
+Limits worth stating in the product rather than hiding: **England only**, roughly
+a **two-month lag**, and SCMD is stock *issued* rather than patient-level
+dispensing — direction of travel, not a patient count. Scotland, Wales and
+Northern Ireland publish separately and less granularly.
+
+Installed base for devices is the one figure no public source holds. It has to
+come from the rep, which is why it is editable rather than fetched.
+
+## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | App shell — top bar, view container, tab bar |
-| `app.js` | Router, storage, every screen, sample data |
+| `app.js` | Router, settings, every screen |
+| `intel.js` | The analytics — share, trend, headroom, percentile, scoring, talking points |
+| `charts.js` | Inline SVG charts with hover and table views |
 | `styles.css` | Design tokens and components; light and dark |
-| `sw.js` | Service worker — precaches the shell so it runs with no signal |
-| `manifest.webmanifest` | Installable-app metadata, icons, shortcuts |
-| `icons/` | Generated PNG icons, including a maskable variant |
+| `sw.js` | Service worker — precaches shell *and datasets* |
+| `data/*.json` | Bundled sample datasets |
 
 ## Design decisions worth knowing
 
 **Offline is the requirement, not a feature.** Hospitals are signal black holes.
-No screen has a network call on its critical path. The service worker serves the
-shell cache-first, and all data lives in `localStorage` under one versioned key
-(`msih.v1`).
+The datasets are precached alongside the shell, so every screen renders from local
+data with no network on the critical path.
 
-**Two sectors, one app.** Pharma and devices reps work differently — formulary
-position and prescribing pressure on one side, loan kits and theatre lists on the
-other. `profile.sector` switches the modules. `sectorIs()` guards every
-sector-specific block.
+**Talking points never extrapolate.** Each line in the "what to say" block is
+derived from a figure visible on the same screen. A rep who repeats one and gets
+challenged has to be on solid ground.
 
-**Storage is local only.** There is no server, so nothing syncs and nothing is
-uploaded. Export to JSON is the only backup. This is fine for a prototype and not
-fine for a product — see below.
+**Chart colours were validated, not chosen by eye.** The blue/red diverging pair
+was run through a colour-vision-deficiency validator against both this app's light
+and dark surfaces and passes every check in both. Direction never rests on colour
+alone — every value keeps its sign.
 
-## What this is not yet
+**Settings are local only.** There is no server, so notes and starred
+organisations live in `localStorage` and export to JSON.
 
-- **No backend.** No accounts, no sync, no cross-device. Clearing browser data
-  loses everything. The intelligence features will force this decision, because
-  crunching national prescribing data per user cannot happen on the phone.
-- **Licensing is cosmetic.** The company-code screen validates nothing — codes
-  are checked on-device, so anyone can type one. Real entitlement needs a server.
-- **Editors are `prompt()` dialogs.** Ugly but portable; they proved the data
-  model without building forms. Contained work to replace.
-- **Dictation needs a signal.** The Web Speech API sends audio off-device, so it
-  is unavailable in exactly the basements where it would be most welcome. The
-  form says so rather than pretending.
+## What this needs next
+
+- **A backend.** The blocker for everything. National prescribing data cannot be
+  crunched per user on a phone — a small server has to pre-compute each rep's
+  patch nightly and serve a slice. Realistically £20–50/month at low volume.
+  Accounts, sync and entitlement all follow from it.
+- **Push notifications.** The movers feed is the reason this is an app rather than
+  a website. A rep will open a notification that says they are losing an account.
+- **Territory from a postcode.** ODS makes this straightforward and it removes the
+  worst part of onboarding.
+- **Company licensing.** Individual subscriptions plus company-wide free access
+  needs server-side entitlement; anything client-side is decorative.
 
 ## Getting it into the App Store
 
@@ -77,34 +134,11 @@ npx cap add ios && npx cap add android
 npx cap sync
 ```
 
-Then `npx cap open ios` and build from Xcode on a Mac. Requirements outside the
-code: an Apple Developer account (£99/yr inc. VAT at the time of writing) and
-Google Play registration (one-off $25), plus a privacy policy URL, App Privacy
-declarations, and screenshots.
+Then `npx cap open ios` and build from Xcode on a Mac. Outside the code you need
+an Apple Developer account (£99/yr inc. VAT at the time of writing), Google Play
+registration ($25 one-off), a privacy policy URL, App Privacy declarations and
+screenshots.
 
-Two things to expect from Apple review:
-
-1. **Guideline 4.2 — minimum functionality.** A thin wrapper around a website
-   gets rejected. An app with push alerts, offline caching and device features
-   does not. The intelligence direction helps here; a webview of the Hub would
-   not survive.
-2. **Data handling.** If the app stores clinician details or adverse events, the
-   business is a data controller under UK GDPR — privacy policy, a DPIA, and a
-   considered answer to where the data lives.
-
-## Data sources for the intelligence build
-
-All England-only, all free, all under the Open Government Licence (attribution
-required — confirm each source's terms before commercial use):
-
-- **English Prescribing Dataset / OpenPrescribing** — monthly dispensed
-  prescribing to individual GP practice, PCN and ICB level
-- **Secondary Care Medicines Data (SCMD)** — monthly medicines issued, by NHS
-  trust, from pharmacy stock control systems
-- **NHS ODS** — every NHS organisation, its code, address and parent relationships
-- **Find a Tender / Contracts Finder** — public procurement notices and awards
-- **NICE** and **MHRA** — published guidance and safety updates
-
-Both prescribing datasets run roughly two months behind. SCMD is stock issued,
-not patient-level dispensing, so it shows direction of travel rather than exact
-patient numbers.
+Apple guideline 4.2 rejects thin wrappers around a website. An app with push
+alerts, offline caching and real computation is not one — which is another reason
+the intelligence direction is the right one.

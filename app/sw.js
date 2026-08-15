@@ -7,13 +7,18 @@
  * Bump CACHE when shipping a change, or returning users keep the old shell.
  */
 
-const CACHE = 'msih-v1';
+const CACHE = 'msih-v2';
 
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './intel.js',
+  './charts.js',
+  './data/cardiology.json',
+  './data/moving-handling.json',
+  './data/radar.json',
   './manifest.webmanifest',
   './icons/icon-180.png',
   './icons/icon-192.png',

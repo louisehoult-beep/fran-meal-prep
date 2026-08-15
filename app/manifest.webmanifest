@@ -1,0 +1,24 @@
+{
+  "name": "MedSales Intelligence Hub",
+  "short_name": "MedSales Hub",
+  "description": "Field companion for UK medical sales representatives — pre-call briefs, call logging, compliance and territory admin. Works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B3B5A",
+  "theme_color": "#0B3B5A",
+  "lang": "en-GB",
+  "categories": ["business", "productivity", "medical"],
+  "icons": [
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Log a call", "url": "./index.html#/log" },
+    { "name": "Accounts", "url": "./index.html#/accounts" },
+    { "name": "Compliance", "url": "./index.html#/compliance" }
+  ]
+}
